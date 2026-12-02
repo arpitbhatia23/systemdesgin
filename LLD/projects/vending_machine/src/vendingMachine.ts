@@ -59,7 +59,9 @@ export class VendingMachine {
     if (!product) {
       throw new Error("No product selected");
     }
-
+    if (this.balance < product.price) {
+      throw new Error("Insufficient payment");
+    }
     this.inventory.despense(product.productCode);
 
     const change = this.balance - product.price;
