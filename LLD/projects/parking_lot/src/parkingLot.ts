@@ -9,6 +9,7 @@ import {
   type Vehicle,
 } from "./type.js";
 import { ParkingTicket } from "./ParkingTicket.js";
+import { Payment, Upi } from "./payment.js";
 export class ParkingLot {
   private tickets = new Map<string, ParkingTicketType>();
   private activeVehicle = new Map<string, string>();
@@ -55,9 +56,18 @@ export class ParkingLot {
 
     const exitTime = this.clock();
     const totalCharge = this.feeCalculator.calculate(ticket, exitTime);
+
+    const payment = new Payment(new Upi());
+
+    const payment_done = payment.process(totalCharge);
+    if (!payment_done) {
+      throw new Error("payment failed");
+    }
     ticket.spot.release();
     ticket.complete(exitTime);
-    this.activeVehicle.delete(ticket.vehicle.registrationNumber.toUpperCase());
+    this.activeVehicle.delete(
+      ticket.vehicle.registrationNumber.toLocaleUpperCase(),
+    );
 
     return {
       ticketId: ticket.ticketId,

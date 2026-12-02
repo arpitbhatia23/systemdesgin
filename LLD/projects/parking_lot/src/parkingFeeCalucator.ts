@@ -11,6 +11,12 @@ export class ParkingFeeCalculation implements IParkingFeeCalculation {
   };
 
   public calculate(ticket: ParkingTicket, exitTime: Date): number {
+    if (
+      Number.isNaN(ticket.entryTime.getTime()) ||
+      Number.isNaN(exitTime.getTime())
+    ) {
+      throw new Error("Invalid entry or exit time");
+    }
     const durationMs = exitTime.getTime() - ticket.entryTime.getTime();
 
     if (durationMs < 0) {

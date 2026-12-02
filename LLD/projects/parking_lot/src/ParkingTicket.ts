@@ -5,7 +5,7 @@ import {
   type ParkingSpot,
   type Vehicle,
 } from "./type.js";
-export class ParkingTicket implements ParkingTicket {
+export class ParkingTicket implements IParkingTicket {
   public status: TicketStatus = TicketStatus.active;
   public exitTime: Date | null = null;
   constructor(

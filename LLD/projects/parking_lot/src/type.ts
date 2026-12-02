@@ -64,6 +64,10 @@ interface ExitReceipt {
   exitTime: Date;
   totalCharge: number;
 }
+
+interface PaymentMethod {
+  pay(amount: number): { sucess: boolean; amount: number };
+}
 export {
   VehicleType,
   SpotType,
@@ -76,4 +80,5 @@ export {
   type ParkingAllocation,
   type SpotSelectionStrategy,
   type ExitReceipt,
+  type PaymentMethod,
 };
