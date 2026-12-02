@@ -64,9 +64,12 @@ interface ExitReceipt {
   exitTime: Date;
   totalCharge: number;
 }
-
+interface PaymentResult {
+  success: boolean;
+  amount: number;
+}
 interface PaymentMethod {
-  pay(amount: number): { sucess: boolean; amount: number };
+  pay(amount: number): PaymentResult;
 }
 export {
   VehicleType,
@@ -81,4 +84,5 @@ export {
   type SpotSelectionStrategy,
   type ExitReceipt,
   type PaymentMethod,
+  type PaymentResult,
 };

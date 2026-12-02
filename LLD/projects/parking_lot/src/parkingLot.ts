@@ -60,7 +60,7 @@ export class ParkingLot {
     const payment = new Payment(new Upi());
 
     const payment_done = payment.process(totalCharge);
-    if (!payment_done) {
+    if (!payment_done.success) {
       throw new Error("payment failed");
     }
     ticket.spot.release();
