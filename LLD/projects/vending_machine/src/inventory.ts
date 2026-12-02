@@ -14,7 +14,9 @@ export class Inventory implements InventoryType {
     return [...this.products.values()];
   }
   public isAvailable(productCode: string): boolean {
-    return this.products.has(productCode);
+    const product = this.getProduct(productCode);
+
+    return product !== undefined && product.quantity > 0;
   }
   public despense(productCode: string): Product {
     const product = this.getProduct(productCode);
