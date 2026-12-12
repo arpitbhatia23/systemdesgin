@@ -27,13 +27,18 @@ export class Splitwise {
   }
   public removeUser(user: User) {
     if (!this.user.has(user.id)) {
-      console.log("user not exit");
-      return;
+      throw new AppError("User does not exist");
     }
-    this.user.delete(user.id);
-    console.log("user deleted sucessfully");
-  }
 
+    for (const group of this.group.values()) {
+      if (group.hasMember(user.id)) {
+        throw new AppError(`User is still a member of group ${group.name}`);
+      }
+    }
+
+    this.user.delete(user.id);
+    console.log("User deleted successfully");
+  }
   public addGroup(name: string, description: string) {
     if (!(name.trim() && description.trim())) {
       throw new AppError("name and description is required for group");

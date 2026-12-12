@@ -56,6 +56,7 @@ class Group {
   +updateExpense()
   +getMembers()
   +expenseHistory()
+  + hasMember()
 }
 
 class Expense {

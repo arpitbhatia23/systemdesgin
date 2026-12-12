@@ -98,6 +98,9 @@ export class Group {
     this.member.delete(userId);
     console.log("user remove sucessfully");
   }
+  public hasMember(userId: string): boolean {
+    return this.member.has(userId);
+  }
   public removeExpense(expenseId: string) {
     if (!this.expense.has(expenseId)) {
       throw new AppError("expense not found");
